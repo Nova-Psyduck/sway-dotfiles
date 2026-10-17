@@ -1,0 +1,297 @@
+{
+  "reload_style_on_change": true,
+  "layer": "top",
+  "position": "bottom",
+  "spacing": 2,
+  "height": 24,
+  "margin-top": 0,
+  "margin-bottom": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "modules-left": ["hyprland/workspaces","custom/seperator", "hyprland/window"],
+  "modules-center": ["custom/update", "custom/screenrecording-indicator"],
+  "modules-right": [
+    // "bluetooth",
+    // "custom/seperator",
+    // "hyprland/window",
+    "network",
+    "custom/seperator",
+    "memory",
+    "custom/seperator",
+    "cpu",
+    "custom/seperator",
+    "bluetooth",
+    "custom/seperator",
+    "clock",
+    "custom/seperator",
+   "backlight",
+    "custom/seperator",
+    "pulseaudio",
+    "custom/seperator",
+    "battery",
+    "custom/seperator",
+    "custom/omarchy"
+  ],
+
+  // "hyprland/workspaces": {
+  //   "on-click": "activate",
+  //   "disable-scroll": false,
+  //   "all-outputs": true,
+  //   "format": "{icon}",
+  //   "format-icons": {
+  //     "1": "一",
+  //     "2": "二",
+  //     "3": "三",
+  //     "4": "四",
+  //     "5": "五",
+  //     "6": "六",
+  //     "7": "七",
+  //     "8": "八",
+  //     "9": "九",
+  //     "10": "十"
+  //
+  //   }
+  // },
+
+  "hyprland/workspaces": {
+  "on-click": "activate",
+  "disable-scroll": false,
+  "all-outputs": true,
+  "format": "{icon}",
+  "format-icons": {
+    "1": "󰊯 main",
+    "2": "  code",
+    "3": "  meet",
+    "4": "  fun",
+    "5": " work",
+    "6": "  music",
+    "7": "󰈹  browse",
+    "8": " git",
+    "9": "󰵅  message",
+    "10": " random stuff"
+
+   }
+   },
+
+
+  "custom/seperator" : {
+    "format" : "<span>|</span>"
+  },
+
+  "hyprland/window": {
+    "format": "{title} - {class}",
+    "max-length": 15,
+    "rewrite": {
+      " - ": "", // if no window is focused, a single dash is displayed, this removes it
+      "(.*?) - Chromium - chromium": "  [$1] ",
+      "(.*chrome)...(.*)": "   $1",
+      "(.*) - Obsidian - .* - obsidian": "  $1 ",
+      "(.*nvim)...(.*)": " $2 ",
+      "(.*code) - (.*)": " 󰨞 $1 ",
+      "^.*btop( .*|$)": " 󰧨 BTOP $1 ",
+      "^.*cmatrix( .*|$)": " 󰘨 MATRIX $1 ",
+      "(.*) - Spotify": "  [$1] ",
+      "(.*) - com.mitchellh.ghostty": " 󰊠 $1 ",
+      "(.*) - kitty": "   Terminal",
+      "(.*) - BeeperTexts": " 󰻞 $1 ",
+      "(.*Discord)...(.*).. (.*)": "  $2 ",
+      "(.*) - org.gnome.Nautilus": " 󰣆 $1 ",
+      "(.*) - fish": "  [$1] ",
+      "(.*Steam)...(.*)": "  $1 ",
+      "(.*imv)...(.*).. (.*)": "  $2 ",
+    }
+  },
+
+  "custom/omarchy": {
+    "format": "ARCH",
+    "on-click": "omarchy-menu",
+    "on-click-right": "xdg-terminal-exec",
+    "tooltip-format": "Omarchy Menu\n\nSuper + H"
+  },
+  "custom/update": {
+    "format": "",
+    "exec": "omarchy-update-available",
+    "on-click": "omarchy-launch-floating-terminal-with-presentation omarchy-update",
+    "tooltip-format": "Omarchy update available",
+    "signal": 7,
+    "interval": 21600
+  },
+
+  "cpu": {
+    "interval": 5,
+    "format": "󰍛 {usage}%",
+    "on-click": "xdg-terminal-exec btop"
+  },
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "{icon} {percent}%",
+   "format-icons": [
+	  "", "", "", "", "", "", "", "", ""
+		],
+    "tooltip": false,
+    "scroll-step": 5
+  },
+  
+
+"clock": {
+  "format": "{:%Y-%m-%d %I:%M:%S %p}",
+  "format-alt": "{:%A, %d %B %Y %I:%M:%S %p}",
+  "tooltip-format": "<span>{calendar}</span>",
+  "calendar": {
+    "mode": "month",
+    "weeks-pos": "right",
+    "mode-mon-col": 3,
+    "on-click-right": "mode",
+    "format": {
+      "month": "<span color='#ffead3'><b>{}</b></span>",
+      "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+      "today": "<span color='#ff6699'><b>{}</b></span>"
+    }
+  },
+  "on-click-right": "omarchy-launch-floating-terminal-with-presentation omarchy-tz-select"
+},
+
+"mpris": {
+    "format": "{player_icon}",
+    "format": "{player_icon} {artist} - {title}",
+    // "format-paused": "{status_icon}",
+    "format-paused": " {artist} — {title}",
+    "tooltip-format": "{dynamic}",
+    "player-icons": {
+      "default": "",
+      "mpv": "",
+      "termusic": ""
+    },
+    "status-icons": {
+      "paused": ""
+    },
+    "on-click": "playerctl play-pause",
+    "max-length": 20
+  },
+
+  "memory": {
+    "interval": 10,
+    "format": "RAM {percentage}%",
+    "format-warning": "󰀧 {percentage}%",
+    "format-critical": "󰀧 {percentage}%",
+    // "format-icons":
+    // "rotate":
+    "states": {
+      "warning": 75,
+      "critical": 90
+    },
+    "min-length": 7,
+    "max-length": 7,
+    "on-click": "xdg-terminal-exec btop",
+    "tooltip-format": "Memory Used: {used:0.1f} GB / {total:0.1f} GB"
+  },
+
+  "temperature": {
+  "thermal-zone": 7,
+  "format": " {temperatureC}°C",
+  "interval": 5,
+  "tooltip": true
+},
+
+  
+"network": {
+  "format": "{icon} ⇣{bandwidthDownBytes} ⇡{bandwidthUpBytes}",
+  "format-wifi": "{icon} ⇣{bandwidthDownBytes} ⇡{bandwidthUpBytes}",
+  "format-ethernet": "󰀂 ⇣{bandwidthDownBytes} ⇡{bandwidthUpBytes}",
+  "format-disconnected": "󰤮",
+  "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", ""],
+  "tooltip-format-wifi": "{essid} ({frequency} GHz)",
+  "tooltip-format-ethernet": "⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
+  "tooltip-format-disconnected": "Disconnected",
+  "interval": 2,
+  "spacing": 1,
+  "on-click": "omarchy-launch-wifi"
+},
+
+
+  "battery": {
+    "format": "{capacity}% {time} {icon}",
+    "format-discharging": "{icon} {capacity}%",
+    "format-charging": "{icon} ",
+    "format-plugged": "",
+    "format-icons": {
+      "charging": ["", "", "", "", "", "", "", "", "", ""],
+      "default": ["", "", "", "", "", "", "", "", "", ""]
+    },
+    "format-full": "", // Updated to horizontal full
+    "tooltip-format-discharging": "{power:>1.0f}W↓ {capacity}% {time} ",
+    "tooltip-format-charging": "{power:>1.0f}W↑ {capacity}% {time}",
+    "interval": 5,
+    "on-click": "omarchy-menu power",
+    "states": {
+      "warning": 20,
+      "critical": 10
+    }
+  },  
+  
+"bluetooth": {
+  "format": " ON",
+  "format-disabled": "󰂲 OFF",
+  "tooltip-format": "Bluetooth: ON",
+  "tooltip-format-disabled": "Bluetooth: OFF",
+  "on-click": "kitty --class=Bluetui -e bluetui"
+},
+
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "on-click": "omarchy-launch-or-focus-tui wiremix",
+    "on-click-right": "pamixer -t",
+    "tooltip-format": "Playing at {volume}%",
+    "scroll-step": 5,
+    "format-muted": "",
+    "format-icons": {
+      "headphone": "",
+      "hands-free": "",
+      "headset": "",
+      "default": [
+        "",
+        " ",
+        " "
+      ]
+    }
+  },
+
+  "backlight": {
+    "device": "intel_backlight",
+    "scroll-step": 5,
+    "format": "{icon}{percent}%",
+    "format-icons": ["󰃞 ", "󰃟 ", "󰃝 ", "󰃠 "],
+    "tooltip": true,
+    "tooltip-format": "{percent}%"
+  },
+
+  "custom/power": {
+    "format": "ARCH",
+    "on-click": "omarchy-menu system",
+    "tooltip-format": "Power Menu"
+  },
+
+  "group/tray-expander": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 600,
+      "children-class": "tray-group-item"
+    },
+    "modules": ["custom/expand-icon", "tray"]
+  },
+  "custom/expand-icon": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/screenrecording-indicator": {
+    "on-click": "omarchy-cmd-screenrecord",
+    "exec": "$OMARCHY_PATH/default/waybar/indicators/screen-recording.sh",
+    "signal": 8,
+    "return-type": "json"
+  },
+  "tray": {
+    "icon-size": 12,
+    "spacing": 17
+  }
+}

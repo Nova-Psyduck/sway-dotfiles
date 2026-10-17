@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+import sys
+import os
+import socket
+import struct
+import json
+import time
+
+TARGET = sys.argv[1] if len(sys.argv) > 1 else "mode"
+
+def get_eww_dimensions():
+    # 1. Direct SWAYSOCK IPC query (fastest, ~0.8ms)
+    sock_path = os.environ.get('SWAYSOCK')
+    if sock_path and os.path.exists(sock_path):
+        try:
+            s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            s.settimeout(0.3)
+            s.connect(sock_path)
+            # Type 4: GET_TREE
+            s.sendall(b'i3-ipc\x00\x00\x00\x00\x04\x00\x00\x00')
+            header = s.recv(14)
+            magic, length, mtype = struct.unpack('<6sII', header)
+            data = b''
+            while len(data) < length:
+                chunk = s.recv(min(length - len(data), 65536))
+                if not chunk:
+                    break
+                data += chunk
+            s.close()
+            tree = json.loads(data)
+            def find_eww(node):
+                name = node.get('name') or ''
+                app_id = node.get('app_id') or ''
+                w_props = node.get('window_properties') or {}
+                if ('Eww' in name or 'eww' in app_id.lower() or 
+                    w_props.get('class') == 'Eww' or 'Eww' in w_props.get('title', '')):
+                    rect = node.get('rect', {})
+                    w, h = rect.get('width'), rect.get('height')
+                    if w and h:
+                        return (w, h)
+                for c in node.get('nodes', []) + node.get('floating_nodes', []):
+                    res = find_eww(c)
+                    if res:
+                        return res
+                return None
+            return find_eww(tree)
+        except Exception:
+            pass
+
+    # 2. Fallback to swaymsg subprocess
+    try:
+        import subprocess
+        raw = subprocess.check_output(['swaymsg', '-t', 'get_tree'], stderr=subprocess.DEVNULL)
+        tree = json.loads(raw)
+        def find_eww(node):
+            name = node.get('name') or ''
+            app_id = node.get('app_id') or ''
+            w_props = node.get('window_properties') or {}
+            if ('Eww' in name or 'eww' in app_id.lower() or 
+                w_props.get('class') == 'Eww' or 'Eww' in w_props.get('title', '')):
+                rect = node.get('rect', {})
+                w, h = rect.get('width'), rect.get('height')
+                if w and h:
+                    return (w, h)
+            for c in node.get('nodes', []) + node.get('floating_nodes', []):
+                res = find_eww(c)
+                if res:
+                    return res
+            return None
+        return find_eww(tree)
+    except Exception:
+        return None
+
+def compute_mode(w, h):
+    if w is None or h is None:
+        return "vertical"
+    # Horizontal row (all 4 cards side-by-side) when wide or wide & short banner
+    if w >= 880 or (w >= 640 and h <= 460):
+        return "horizontal"
+    elif w >= 520:
+        return "wide"
+    else:
+        return "vertical"
+
+def compute_compact(w, h, mode):
+    if w is None or h is None:
+        return "normal"
+    if w < 380:
+        return "compact"
+    if mode == "vertical" and h < 650:
+        return "compact"
+    elif mode == "wide" and h < 520:
+        return "compact"
+    elif mode == "horizontal" and h < 340:
+        return "compact"
+    return "normal"
+
+def main():
+    last_val = None
+    while True:
+        try:
+            dims = get_eww_dimensions()
+            if dims:
+                w, h = dims
+                m = compute_mode(w, h)
+                c = compute_compact(w, h, m)
+                cur_val = m if TARGET == "mode" else c
+                sleep_time = 0.08  # Fast polling during active resize (80ms)
+            else:
+                cur_val = "vertical" if TARGET == "mode" else "normal"
+                sleep_time = 0.4   # Low polling rate when window closed
+
+            if cur_val != last_val:
+                last_val = cur_val
+                print(cur_val, flush=True)
+
+            time.sleep(sleep_time)
+        except (KeyboardInterrupt, SystemExit):
+            break
+        except Exception:
+            time.sleep(0.5)
+
+if __name__ == '__main__':
+    main()

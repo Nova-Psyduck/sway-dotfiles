@@ -1,0 +1,101 @@
+* {
+  font-family: 'Iosevka Nerd Font';
+  font-weight: 800;
+  font-size: 13px;
+  color: #F6F5F4;
+}
+
+window#waybar {
+  background: rgba(9, 12, 21, 0.99);
+  border: 1px solid #090c15;
+  border-radius: 18px;
+  padding: 0 8px;
+}
+
+#workspaces,
+#mpris,
+#battery,
+#wireplumber,
+#network,
+#clock,
+#tray,
+#custom-launcher,
+#custom-lock {
+  background: transparent;
+  border: none;
+  margin: 0 4px;
+  padding: 4px 2px;
+  border-radius: 0;
+}
+
+#workspaces {
+  padding: 1px 0px 1px;
+  margin: 1px;
+  margin-right: 18px;
+  border-radius: 20px;
+  opacity: 0.95;
+}
+
+#workspaces button {
+  min-width: 22px;
+  min-height: 1px;
+  padding: 1px;
+  margin: 1px 1px;
+  border-radius: 3px;
+  background-color: #13161c;
+  opacity: 0.45;
+  color: #ffffff;
+  font-size: 12px;
+  transition: all 0.15s ease-in-out;
+}
+
+#workspaces button.focused {
+  background: linear-gradient(135deg, #3d4a58 0%, #1c1c24 45%, #13161c 100%);
+  border-radius: 14px;
+  color: #13161c;
+  min-width: 30px;
+  opacity: 1.0;
+  font-size: 14px;
+  font-weight: 900;
+  transition: all 0.15s ease-in-out;
+}
+
+#workspaces button:hover {
+  color: #13161c;
+  background: alpha(#13161c, 0.1);
+  border-radius: 2px;
+  opacity: 1.0;
+}
+
+#workspaces button.empty {
+  opacity: 0.25;
+}
+
+#workspaces button.urgent {
+  background-color: transparent;
+  color: #ff0000;
+  border-radius: 10px;
+}
+
+#wireplumber.muted {
+  opacity: 0.55;
+}
+
+#custom-lock {
+  color: #F6F5F4;
+}
+
+#custom-lock:hover {
+  color: #E0B875;
+}
+
+tooltip {
+  background: #13161c;
+  border: 1px solid #1c1c24;
+  border-radius: 4px;
+}
+
+tooltip label {
+  color: #ffffff;
+  font-size: 11px;
+}

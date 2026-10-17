@@ -1,0 +1,494 @@
+// ── Global Reset & Variables ─────────────────────────────────
+* {
+  all: unset;
+  font-family: "Iosevka Nerd Font", monospace;
+}
+
+$bg: #090c15;
+$surface: #13161c;
+$card: #181c24;
+$card-alt: #1e232e;
+$border: #090c15;
+$fg: #F6F5F4;
+$fg-dim: #6e778d;
+$gold: #E0B875;
+$blue: #7aa2f7;
+$green: #9ece6a;
+$red: #f7768e;
+$purple: #bb9af7;
+$cyan: #7dcfff;
+
+// ── Border Radius Controls ───────────────────────────────────
+$radius-window: 10px; // Outer dashboard window corners
+$radius-card: 12px; // Inside cards
+$radius-pill: 8px; // Tags, sliders, and small buttons
+
+// ── Window Container ──────────────────────────────────────────
+.dash-window {
+  background-color: $bg;
+  border: none;
+  border-radius: $radius-window;
+  padding: 10px;
+}
+
+// ── Cards ─────────────────────────────────────────────────────
+.dash-card {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: 8px 10px;
+}
+
+// ── Scroll Container & Custom Scrollbar ───────────────────────
+.dash-scroll {}
+
+scrollbar.horizontal {
+  min-height: 0;
+  opacity: 0;
+}
+
+scrollbar {
+  background-color: transparent;
+
+  &.vertical {
+    min-width: 5px;
+
+    slider {
+      background-color: $border;
+      border-radius: $radius-pill;
+      min-width: 4px;
+      min-height: 28px;
+      margin: 1px;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background-color: $blue;
+      }
+    }
+
+    trough {
+      background-color: transparent;
+      border: none;
+    }
+  }
+}
+
+// ── Header ────────────────────────────────────────────────────
+.dash-header {
+  padding: 2px 4px 6px 4px;
+}
+
+.dash-title-box {
+  padding: 2px 0;
+}
+
+.dash-icon {
+  font-size: 1.25rem;
+  color: $gold;
+  margin-right: 8px;
+}
+
+.dash-clock {
+  font-size: 1rem;
+  font-weight: 800;
+  color: $fg;
+  letter-spacing: 0.5px;
+}
+
+.dash-close-btn {
+  font-size: 1.2rem;
+  color: $red;
+  padding: 2px 6px;
+  border-radius: $radius-pill;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: lighten($red, 15%);
+    background-color: $card;
+  }
+}
+
+// ── Fetch Card ────────────────────────────────────────────────
+.fetch-logo-box {
+  background-color: $card;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 3px;
+}
+
+.fetch-logo {
+  font-size: 2rem;
+  color: $blue;
+}
+
+.fetch-header-text {
+  padding: 1px 0;
+}
+
+.fetch-host {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: $gold;
+  margin-bottom: 2px;
+}
+
+.fetch-os-tag {
+  font-size: 0.82rem;
+  color: $fg-dim;
+  letter-spacing: 0.3px;
+}
+
+.fetch-divider {
+  min-height: 1px;
+  background-color: $border;
+  margin: 2px 0;
+}
+
+.fetch-row {
+  padding: 2px 6px;
+  border-radius: $radius-pill;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: $card;
+  }
+}
+
+.fetch-key-icon {
+  font-size: 1rem;
+  min-width: 1.2rem;
+}
+
+.wm-icon {
+  color: $green;
+}
+
+.shell-icon {
+  color: $gold;
+}
+
+.pkgs-icon {
+  color: $cyan;
+}
+
+.uptime-icon {
+  color: $red;
+}
+
+.fetch-key {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: $fg-dim;
+  min-width: 48px;
+}
+
+.fetch-val {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: $fg;
+}
+
+// ── System Status ─────────────────────────────────────────────
+.status-box {
+  padding: 8px 10px;
+}
+
+.status-row {
+  margin: 0;
+}
+
+.stat-item {
+  background-color: $card;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: 5px 8px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: $card-alt;
+    border-color: lighten($border, 8%);
+  }
+}
+
+.gauge {
+  background-color: $card-alt;
+  min-width: 38px;
+  min-height: 38px;
+}
+
+.gauge-icon {
+  font-size: 1.1rem;
+  color: $fg;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 6px;
+}
+
+.cpu-gauge {
+  color: $blue;
+}
+
+.ram-gauge {
+  color: $green;
+}
+
+.disk-gauge {
+  color: $purple;
+}
+
+.bat-gauge {
+  color: $gold;
+}
+
+.stat-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: $fg-dim;
+  letter-spacing: 0.3px;
+}
+
+.stat-value {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: $fg;
+}
+
+.stat-subtext {
+  font-size: 0.72rem;
+  color: $fg-dim;
+}
+
+// ── Media Player ──────────────────────────────────────────────
+.media-box {
+  padding: 8px 10px;
+}
+
+.media-art {
+  background-color: $card;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 3px;
+}
+
+.media-art-icon {
+  font-size: 1.45rem;
+  color: $gold;
+}
+
+.media-track {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: $fg;
+}
+
+.media-artist-label {
+  font-size: 0.78rem;
+  color: $fg-dim;
+}
+
+.media-status-pill {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: $gold;
+  background-color: $card;
+  border-radius: $radius-pill;
+  padding: 2px 6px;
+}
+
+.media-ctrls {
+  margin-top: 2px;
+}
+
+.ctrl-btn {
+  font-size: 1.15rem;
+  color: $fg-dim;
+  background-color: $card;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: 4px 8px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: $fg;
+    background-color: $card-alt;
+    border-color: lighten($border, 8%);
+  }
+}
+
+.play-btn {
+  font-size: 1.25rem;
+  color: $gold;
+  background-color: $card-alt;
+
+  &:hover {
+    color: lighten($gold, 15%);
+    background-color: lighten($card-alt, 5%);
+  }
+}
+
+// ── Sliders Card ──────────────────────────────────────────────
+.sliders-box {
+  padding: 8px 10px;
+}
+
+.slider-row {
+  margin: 1px 0;
+}
+
+.slider-icon-box {
+  background-color: $card;
+  border: 1px solid $border;
+  border-radius: $radius-pill;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 2px;
+}
+
+.slider-icon {
+  font-size: 1rem;
+}
+
+.vol-icon {
+  color: $blue;
+}
+
+.bri-icon {
+  color: $gold;
+}
+
+.slider-val {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: $fg;
+  min-width: 32px;
+}
+
+scale trough {
+  background-color: $card;
+  border: 1px solid $border;
+  border-radius: $radius-pill;
+  min-height: 8px;
+}
+
+.vol-slider trough highlight {
+  background-color: $blue;
+  border-radius: $radius-pill;
+}
+
+.bri-slider trough highlight {
+  background-color: $gold;
+  border-radius: $radius-pill;
+}
+
+// ── Responsive Compact Modifiers ──────────────────────────────
+.compact {
+  padding: 6px;
+
+  .dash-card {
+    padding: 5px 7px;
+  }
+
+  .dash-header {
+    padding: 1px 3px 4px 3px;
+  }
+
+  .dash-clock {
+    font-size: 0.88rem;
+  }
+
+  .fetch-logo-box {
+    min-width: 32px;
+    min-height: 32px;
+    padding: 2px;
+  }
+
+  .fetch-logo {
+    font-size: 1.5rem;
+  }
+
+  .fetch-host {
+    font-size: 0.92rem;
+    margin-bottom: 0px;
+  }
+
+  .fetch-os-tag {
+    font-size: 0.74rem;
+  }
+
+  .fetch-row {
+    padding: 1px 4px;
+  }
+
+  .fetch-key,
+  .fetch-val {
+    font-size: 0.78rem;
+  }
+
+  .stat-item {
+    padding: 3px 6px;
+  }
+
+  .gauge {
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .gauge-icon {
+    font-size: 0.9rem;
+  }
+
+  .stat-title {
+    font-size: 0.7rem;
+  }
+
+  .stat-value {
+    font-size: 0.84rem;
+  }
+
+  .stat-subtext {
+    font-size: 0.68rem;
+  }
+
+  .media-art {
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .media-art-icon {
+    font-size: 1.15rem;
+  }
+
+  .media-track {
+    font-size: 0.84rem;
+  }
+
+  .media-artist-label {
+    font-size: 0.72rem;
+  }
+
+  .ctrl-btn {
+    padding: 2px 6px;
+    font-size: 1rem;
+  }
+
+  .play-btn {
+    font-size: 1.1rem;
+  }
+
+  .slider-icon-box {
+    min-width: 24px;
+    min-height: 24px;
+  }
+
+  .slider-icon {
+    font-size: 0.88rem;
+  }
+
+  .slider-val {
+    font-size: 0.76rem;
+  }
+}

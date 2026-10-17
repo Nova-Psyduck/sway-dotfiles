@@ -1,0 +1,139 @@
+/**
+ * Rofi theme — Dark Navy + Gold
+ * Matched to Waybar palette
+ */
+
+* {
+    font:              "Iosevka Nerd Font Bold 13";
+
+    bg:                #090c15;
+    bg-alt:            #0e1219;
+    surface:           #13161c;
+    border:            #1a1d26;
+    fg:                #F6F5F4;
+    fg-dim:            #545c6e;
+    accent:            #3d4a58;
+    gold:              #E0B875;
+    transparent:       #00000000;
+
+    background-color:  @transparent;
+    text-color:        @fg;
+}
+
+window {
+    width:             460px;
+    location:          center;
+    border:            1px;
+    border-color:      @border;
+    border-radius:     16px;
+    background-color:  @bg;
+    padding:           0;
+}
+
+mainbox {
+    background-color:  @transparent;
+    spacing:           0;
+    children:          [ inputbar, listview ];
+}
+
+inputbar {
+    background-color:  @surface;
+    border-radius:     16px 16px 0 0;
+    border:            0 0 1px 0;
+    border-color:      @border;
+    padding:           14px 18px;
+    spacing:           12px;
+    children:          [ prompt, entry ];
+}
+
+prompt {
+    text-color:        @gold;
+    background-color:  @transparent;
+    vertical-align:    0.5;
+}
+
+entry {
+    placeholder:        "Type to search...";
+    placeholder-color:  @fg-dim;
+    text-color:         @fg;
+    background-color:   @transparent;
+    cursor:             text;
+    vertical-align:     0.5;
+}
+
+listview {
+    background-color:  @bg;
+    border-radius:     0 0 16px 16px;
+    padding:           6px;
+    lines:             8;
+    columns:           1;
+    fixed-height:      false;
+    scrollbar:         false;
+    spacing:           2px;
+}
+
+element {
+    padding:           10px 14px;
+    spacing:           12px;
+    background-color:  @transparent;
+    border-radius:     10px;
+    cursor:            pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color:  @transparent;
+    text-color:        @fg;
+}
+
+element normal.active,
+element alternate.active {
+    text-color:        @gold;
+    background-color:  @transparent;
+}
+
+element normal.urgent,
+element alternate.urgent {
+    text-color:        #e06c75;
+    background-color:  @transparent;
+}
+
+element selected.normal {
+    background-color:  @accent;
+    text-color:        @fg;
+}
+
+element selected.active {
+    background-color:  @gold;
+    text-color:        @bg;
+}
+
+element selected.urgent {
+    background-color:  #e06c75;
+    text-color:        @bg;
+}
+
+element-icon {
+    size:              22px;
+    background-color:  @transparent;
+    cursor:            inherit;
+}
+
+element-text {
+    background-color:  @transparent;
+    text-color:        inherit;
+    cursor:            inherit;
+    vertical-align:    0.5;
+}
+
+message {
+    background-color:  @surface;
+    border:            0 0 1px 0;
+    border-color:      @border;
+    padding:           10px 18px;
+}
+
+textbox {
+    text-color:        @fg-dim;
+    background-color:  @transparent;
+}

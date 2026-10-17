@@ -1,0 +1,68 @@
+/**
+ * Powermenu — Dark Navy + Gold
+ */
+
+* {
+    margin:            0;
+    padding:           0;
+    spacing:           0;
+
+    bg:                #090c15;
+    surface:           #13161c;
+    border:            #1a1d26;
+    fg:                #F6F5F4;
+    accent:            #3d4a58;
+    gold:              #E0B875;
+    transparent:       #00000000;
+
+    font:              "Iosevka Nerd Font ExtraBold 18";
+    text-color:        @fg;
+}
+
+window {
+    width:             38%;
+    location:          center;
+    children:          [ listview ];
+    padding:           0;
+    border:            1px;
+    border-color:      @border;
+    border-radius:     16px;
+    background-color:  @transparent;
+}
+
+listview {
+    lines:             1;
+    columns:           4;
+    margin:            0;
+    padding:           8px;
+    background-color:  @bg;
+    border:            1px;
+    border-color:      @border;
+    border-radius:     16px;
+    cycle:             false;
+    spacing:           8px;
+}
+
+element {
+    background-color:  @surface;
+    padding:           0;
+    border:            1px;
+    border-color:      @border;
+    border-radius:     10px;
+    margin:            0;
+}
+
+element-text {
+    text-color:        @fg;
+    padding:           12px;
+    margin:            0;
+    background-color:  @accent;
+    border-radius:     9px;
+    vertical-align:    0.5;
+    horizontal-align:  0.5;
+}
+
+element-text selected {
+    background-color:  @gold;
+    text-color:        @bg;
+}

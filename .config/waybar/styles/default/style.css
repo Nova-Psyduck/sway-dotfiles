@@ -1,0 +1,185 @@
+@import "../omarchy/current/theme/waybar.css";
+
+* {
+  /* background-color: @background; */
+  /* color: @foreground; */
+
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  font-family: 'JetBrainsMonoNL Nerd Font';
+  font-size: 13px;
+}
+
+window#waybar {
+  background-color: @background;
+  color: @foreground;
+  border: 0 solid @foreground;
+}
+
+.modules-left {
+  margin-left: 8px;
+}
+
+.modules-right {
+  margin-right: 8px;
+}
+
+#workspaces {
+    padding: 1px 0px 1px;
+    margin: 1px;
+    border-radius: 18px;
+    opacity: 0.95;
+}
+
+#workspaces button {
+    min-width: 30px;
+    min-height: 22px;
+    padding: 1px;
+    margin: 1px 1px;
+    border-radius: 0px;
+    /* background-color: alpha(@foreground, 0.75); */
+    background-color: @background;
+    opacity: 0.45;
+    color: @foreground;
+    font-size: 12px;
+    transition: all 0.15s ease-in-out;
+}
+
+#workspaces button.active {
+    background-color: alpha(@foreground, 0.9);
+    border-radius: 0px;
+    color: @background;
+    /* font-size: 8px; */
+    min-width: 30px;
+    min-height: 22px;
+    opacity: 1.0;
+    font-size: 12px;
+    transition: all 0.15s ease-in-out;
+}
+
+#workspaces button:hover {
+  color: @foreground;
+  background: alpha(@background, 0.1);
+  border-radius: 2px;
+  opacity: 1.0;
+}
+
+#workspaces button.empty {
+    opacity: 0.25;
+}
+
+#workspaces button.urgent {
+    background-color: transparent;
+    color: #ff0000;
+    border-radius: 10px;
+}
+
+
+
+#tray,
+#cpu,
+#mpris,
+#backlight,
+#battery,
+#power-profiles-daemon,
+#custom-cava,
+#window,
+#custom-idle,
+#custom-weather,
+#network,
+#bluetooth,
+#pulseaudio,
+#custom-power,
+#temperature,
+#hyprland-workspaces,
+#custom-omarchy,
+#custom-screenrecording-indicator,
+#custom-update {
+  min-width: 12px;
+  margin: 0 7.5px;
+}
+
+#custom-expand-icon {
+  margin-right: 7px;
+}
+
+tooltip {
+  background-color: @background;
+  padding: 2px;
+}
+
+#custom-update {
+  font-size: 25px;
+}
+
+#custom-cava {
+  padding: 0 3px;
+  background-color: @background;
+  margin: 1px 2px 2px 2px;
+  color: @foreground;
+}
+
+#pulseaudio{
+  margin-left: 8px;
+  margin-right: 20px;
+}
+
+#battery{
+  margin-left:20px;
+  margin-right: 20px;
+}
+
+#bluetooth {
+  margin-left: 15px;
+  margin-right: 20px;
+}
+
+#clock {
+  margin-left: 6.00px;
+  margin-right: 8.75px;
+}
+
+#power-profiles-daemon {
+  margin-left: 6.00px;
+  margin-right: 10.75px;
+}
+
+#mpris {
+  margin-left: 6.00px;
+  margin-right: 8.75px;
+}
+
+#custom-idle {
+  margin-right: 8.75px;
+}
+
+#custom-power {
+  margin-left: 8.00px;
+  margin-right: 0px;
+}
+
+#custom-weather {
+  margin-left: 8.00px;
+  margin-right: 0px;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+#custom-screenrecording-indicator {
+  min-width: 12px;
+  margin-left: 8.75px;
+  font-size: 10px;
+}
+
+#hyprland-workspaces {
+  background-color: @background;
+  color: @foreground;
+}
+
+
+#custom-screenrecording-indicator.active {
+  color: #a55555;
+}

@@ -1,0 +1,64 @@
+#!/bin/bash
+
+clean_title() {
+  raw="$1"
+  # Strip leading "Watch ", "Watching ", etc.
+  clean=$(echo "$raw" | sed -E -e 's/^[Ww]atch(ing)?[[:space:]]+//' -e 's/[[:space:]]+(on|-)[[:space:]]+(JioHotstar|YouTube|Netflix|Hotstar|Brave|Spotify|SoundCloud).*$//i')
+  echo "$clean"
+}
+
+case "$1" in
+  title)
+    raw=$(playerctl metadata --format '{{title}}' 2>/dev/null)
+    if [ -n "$raw" ]; then
+      clean=$(clean_title "$raw")
+      echo "${clean:0:28}"
+    else
+      echo "Nothing Playing"
+    fi
+    ;;
+
+  artist)
+    raw_artist=$(playerctl metadata --format '{{artist}}' 2>/dev/null)
+    raw_title=$(playerctl metadata --format '{{title}}' 2>/dev/null)
+
+    if [ -n "$raw_artist" ]; then
+      echo "${raw_artist:0:24}"
+    elif [ -n "$raw_title" ]; then
+      # Extract platform if present in title (e.g., "on JioHotstar" -> "JioHotstar")
+      platform=$(echo "$raw_title" | grep -ioP '(?<=(on|-)\s)(JioHotstar|YouTube|Netflix|Hotstar|Spotify|Brave|SoundCloud)')
+      echo "${platform:-Media}"
+    else
+      echo "No Artist"
+    fi
+    ;;
+
+  status)
+    playerctl status 2>/dev/null || echo "Stopped"
+    ;;
+
+  icon)
+    status=$(playerctl status 2>/dev/null)
+    if [ "$status" = "Playing" ]; then
+      echo "󰏤"
+    else
+      echo "󰐊"
+    fi
+    ;;
+
+  play_pause)
+    playerctl play-pause 2>/dev/null
+    ;;
+
+  next)
+    playerctl next 2>/dev/null
+    ;;
+
+  prev)
+    playerctl previous 2>/dev/null
+    ;;
+
+  *)
+    echo "Usage: $0 {title|artist|status|icon|play_pause|next|prev}"
+    ;;
+esac

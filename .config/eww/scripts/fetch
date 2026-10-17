@@ -1,0 +1,35 @@
+#!/bin/bash
+
+case "$1" in
+  os)
+    source /etc/os-release 2>/dev/null
+    echo "${NAME:-Arch Linux}"
+    ;;
+  kernel)
+    uname -r
+    ;;
+  host)
+    echo "$USER@$(hostname 2>/dev/null || cat /etc/hostname 2>/dev/null || echo 'archy')"
+    ;;
+  wm)
+    wm="${XDG_CURRENT_DESKTOP:-$DESKTOP_SESSION}"
+    if [ -z "$wm" ]; then
+      if pgrep -x sway >/dev/null; then wm="Sway";
+      elif pgrep -x hyprland >/dev/null; then wm="Hyprland";
+      else wm="Wayland"; fi
+    fi
+    echo "$wm"
+    ;;
+  shell)
+    basename "${SHELL:-bash}"
+    ;;
+  pkgs)
+    pacman -Qq 2>/dev/null | wc -l
+    ;;
+  uptime)
+    uptime -p 2>/dev/null | sed -e 's/up //' -e 's/ hours\?,/h/' -e 's/ minutes\?/m/' -e 's/ days\?,/d/' || uptime | awk '{print $3}' | tr -d ','
+    ;;
+  *)
+    echo "Unknown option: $1"
+    ;;
+esac

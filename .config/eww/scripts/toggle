@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# Check if eww daemon is running
+if ! eww ping >/dev/null 2>&1; then
+    GDK_BACKEND=x11 eww daemon
+    sleep 0.3
+fi
+
+eww open --toggle dashboard

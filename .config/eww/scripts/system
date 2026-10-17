@@ -1,0 +1,67 @@
+#!/bin/bash
+
+case "$1" in
+  cpu_temp)
+    temp=$(sensors 2>/dev/null | awk '/Package id 0/ {print int($4)}')
+    if [ -z "$temp" ]; then
+      temp=$(cat /sys/class/thermal/thermal_zone0/temp 2>/dev/null)
+      temp=$((temp / 1000))
+    fi
+    echo "${temp:-40}"
+    ;;
+
+  ram_used)
+    free -h 2>/dev/null | awk '/Mem:/ {print $3}'
+    ;;
+
+  ram_total)
+    free -h 2>/dev/null | awk '/Mem:/ {print $2}'
+    ;;
+
+  disk_perc)
+    df -m /dev/nvme0n1* 2>/dev/null | awk 'NR>1 {used+=$3; total+=$2} END {if (total>0) printf "%.0f\n", (used/total)*100; else print "0"}'
+    ;;
+
+  disk_used)
+    df -m /dev/nvme0n1* 2>/dev/null | awk 'NR>1 {used+=$3} END {printf "%.1fG\n", used/1024}'
+    ;;
+
+  disk_total)
+    df -m /dev/nvme0n1* 2>/dev/null | awk 'NR>1 {total+=$2} END {printf "%.0fG\n", total/1024}'
+    ;;
+
+  bat_perc)
+    cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -1 || echo "100"
+    ;;
+
+  bat_status)
+    cat /sys/class/power_supply/BAT*/status 2>/dev/null | head -1 || echo "Full"
+    ;;
+
+  vol)
+    vol=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | awk '{print int($2 * 100)}')
+    if [ -z "$vol" ]; then
+      vol=$(pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null | grep -Po '\d+(?=%)' | head -1)
+    fi
+    echo "${vol:-50}"
+    ;;
+
+  set_vol)
+    val="${2%\%}"
+    wpctl set-volume @DEFAULT_AUDIO_SINK@ "${val}%" 2>/dev/null || pactl set-sink-volume @DEFAULT_SINK@ "${val}%" 2>/dev/null
+    ;;
+
+  bri)
+    bri=$(brightnessctl -m 2>/dev/null | cut -d, -f4 | tr -d '%')
+    echo "${bri:-50}"
+    ;;
+
+  set_bri)
+    val="${2%\%}"
+    brightnessctl set "${val}%" >/dev/null 2>&1
+    ;;
+
+  *)
+    echo "Usage: $0 {cpu_temp|ram_used|ram_total|disk_used|disk_total|bat_perc|bat_status|vol|set_vol|bri|set_bri}"
+    ;;
+esac

@@ -1,0 +1,286 @@
+{
+  "reload_style_on_change": true,
+  "layer": "top",
+  "position": "top",
+  "spacing": 0,
+  "height": 25 ,
+  "margin-top": 0,
+  "margin-bottom": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "modules-left": [
+    // "custom/omarchy",
+    // "wlr/taskbar", 
+    "clock",
+    "mpris"
+    // "custom/cava"
+  ],
+  "modules-center": [
+    // "custom/idle",
+    "hyprland/workspaces", 
+    "custom/update", 
+    "custom/screenrecording-indicator"
+  ],
+  "modules-right": [
+    "pulseaudio",
+    // "custom/seperator",
+    // "hyprland/window",
+    "bluetooth",
+    // "custom/seperator",
+
+    // "tray",
+    // "power-profiles-daemon",
+        // "custom/seperator",
+
+    // "memory",
+        // "custom/seperator",
+
+    // "cpu",
+    //     // "custom/seperator",
+    //
+    // "temperature",
+    //     "custom/seperator",
+
+    // "custom/weather",
+   //      "custom/seperator",
+   // "backlight",
+   //  "custom/seperator",
+    "network",
+        // "custom/seperator",
+
+    "battery",
+        // "custom/seperator",
+     "custom/omarchy"
+  ],
+  "hyprland/workspaces": {
+    "on-click": "activate",
+    "disable-scroll": false,
+    "all-outputs": true,
+    "format": "{icon}",
+    "format-icons": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9"
+    }
+  },
+  
+
+  "custom/seperator" : {
+    "format" : "<span>|</span>"
+  },
+
+  "custom/omarchy": {
+    "format": "ARCH",
+    "on-click": "omarchy-menu",
+    "on-click-right": "xdg-terminal-exec",
+    "tooltip-format": "Omarchy Menu\n\nSuper + S"
+},
+    
+  "custom/update": {
+    "format": "",
+    "exec": "omarchy-update-available",
+    "on-click": "omarchy-launch-floating-terminal-with-presentation omarchy-update",
+    "tooltip-format": "Omarchy update available",
+    "signal": 7,
+    "interval": 3600
+  },
+
+  "cpu": {
+    "interval": 5,
+    "format": "󰍛 {usage}%",
+    "on-click": "xdg-terminal-exec btop"
+  },
+  
+"clock": {
+  "format": "{:%I:%M %p}",
+  "format-alt": "{:L%d %B %Y}",
+  "tooltip-format": "<span>{calendar}</span>",
+  "calendar": {
+    "mode": "month",
+    "mode-mon-col": 3,
+    "on-click-right": "mode",
+    "format": {
+      "month": "<span color='#ffead3'><b>{}</b></span>",
+      "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+      "today": "<span color='#ff6699'><b>{}</b></span>"
+    }
+  },
+  "on-click-right": "~/.local/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation omarchy-tz-select"
+},
+
+
+  "custom/cava": {
+    // "cava_config": "~/.config/cava/config",
+    "format": "{}",
+    "exec": "~/.config/waybar/cava.sh"
+  },
+
+"mpris": {
+    "format": "{player_icon}",
+    "format": "{player_icon} {artist} - {title}",
+    "format-paused": "{status_icon} {artist} - {title}",
+    "tooltip-format": "{dynamic}",
+    "player-icons": {
+      "default": "",
+      "mpv": "",
+      "termusic": ""
+    },
+    "status-icons": {
+      "paused": ""
+    },
+    "on-click": "playerctl play-pause",
+    "max-length": 35
+  },
+
+  "network": {
+    "format": "{ifname}",
+    "format-wifi": "  {essid}",
+    "format-ethernet": "{ipaddr}/{cidr} 󰊗",
+    "format-disconnected": "󰤮",
+    "tooltip-format": "{ifname} via {gwaddr} 󰊗",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%) ",
+    "tooltip-format-ethernet": "{ifname} ",
+    "tooltip-format-disconnected": "Disconnected",
+    "on-click": "omarchy-launch-wifi",
+    "max-length": 50
+  },
+  "battery": {
+    "format": "{capacity}% {time} {icon}",
+    "format-discharging": "{capacity}% {icon}",
+    "format-charging": "{icon} ",
+    "format-plugged": "",
+    "format-icons": {
+      "charging": ["", "", "", "", "", "", "", "", "", ""],
+      "default": ["", "", "", "", "", "", "", "", "", ""]
+    },
+    "format-full": "", // Updated to horizontal full
+    "tooltip-format-discharging": "{power:>1.0f}W↓ {capacity}% {time} ",
+    "tooltip-format-charging": "{power:>1.0f}W↑ {capacity}% {time}",
+    "interval": 5,
+    "on-click": "omarchy-menu power",
+    "states": {
+      "warning": 20,
+      "critical": 10
+    }
+  },
+
+    "custom/weather": {
+    "format": "{}°",
+    "tooltip": true,
+    "interval": 60,
+    "exec": "wttrbar --nerd --location Delhi",
+    "return-type": "json"
+  },
+
+
+  "bluetooth": {
+  "format": " ON",
+  "format-disabled": "󰂲 OFF",
+  "tooltip-format": "Bluetooth: ON",
+  "tooltip-format-disabled": "Bluetooth: OFF",
+  "on-click": "kitty --class=Bluetui -e bluetui"
+},
+"pulseaudio": {
+    "format": "{volume}% {icon}",
+    "on-click": "xdg-terminal-exec --app-id=com.omarchy.Wiremix -e wiremix",
+    "on-click-right": "pamixer -t",
+    "tooltip-format": "Playing at {volume}%",
+    "scroll-step": 2,
+    "format-muted": "",
+    "format-icons": {
+      "default": ["", "", ""]
+    }
+  },
+  "group/tray-expander": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 600,
+      "children-class": "tray-group-item"
+    },
+    "modules": ["custom/expand-icon", "tray"]
+  },
+  "custom/expand-icon": {
+    "format": " ",
+    "tooltip": false
+  },
+  "custom/screenrecording-indicator": {
+    "on-click": "omarchy-cmd-screenrecord",
+    "exec": "$OMARCHY_PATH/default/waybar/indicators/screen-recording.sh",
+    "signal": 8,
+    "return-type": "json"
+  },
+  "tray": {
+    "icon-size": 12,
+    "spacing": 12
+  },
+  "memory": {
+    "interval": 10,
+    "format": "󰘚 {percentage}%",
+    "format-warning": "󰀧 {percentage}%",
+    "format-critical": "󰀧 {percentage}%",
+    // "format-icons":
+    // "rotate":
+    "states": {
+      "warning": 75,
+      "critical": 90
+    },
+    "min-length": 7,
+    "max-length": 7,
+    "on-click": "xdg-terminal-exec btop",
+    "tooltip-format": "Memory Used: {used:0.1f} GB / {total:0.1f} GB"
+  },
+"temperature": {
+  "thermal-zone": 7,
+  "format": " {temperatureC}°C",
+  "interval": 5,
+  "tooltip": false
+},
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "{icon} {percent}%",
+   "format-icons": [
+	  "", "", "", "", "", "", "", "", ""
+		],
+    "tooltip": false,
+    "scroll-step": 5
+  },
+  "wlr/taskbar": {
+    "format": "{icon}",
+    "tooltip-format": "{title}",
+    "on-click": "activate",
+    "icon-size": 15
+  },
+  "custom/power": {
+    "format": " ",
+    "on-click": "omarchy-menu system",
+    "tooltip-format": "Power Menu"
+  },
+  "power-profiles-daemon": {
+  "format": "{icon}",
+  "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+  "tooltip": true,
+  "format-icons": {
+    "default": "",
+    "performance": "",
+    "balanced": " ",
+    "power-saver": " "
+    }
+  },
+  "hyprland/window": {
+    "format": "{title}",
+    "icon": true,
+    "max-length": 25,
+    "icon-size": 15
+  },
+  "custom/idle": {
+    "format": " ",
+    "tooltip": false,
+    "on-click": "omarchy-toggle-idle"
+  }
+}

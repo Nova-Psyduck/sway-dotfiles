@@ -1,0 +1,213 @@
+{
+  "exclusive": true,
+  "reload_style_on_change": true,
+  "position": "top",
+  "spacing": 3,
+  "height": 28,
+  "margin-top": 3,
+  "margin-left": 3,
+  "margin-right": 3,
+  // "width": 1530,
+  "modules-left": [
+    "clock",
+    "custom/seperator", 
+    // "hyprland/workspaces",
+    "mpris"
+    // "custom/seperator", 
+    // "custom/cava"
+  ],
+  "modules-center": [
+    // "clock",
+    "sway/workspaces",
+    "custom/update",
+    "custom/screenrecording-indicator"
+  ],
+  "modules-right": [
+    "network",
+    "custom/seperator",
+    "cpu",
+    "custom/seperator",
+    "bluetooth",
+    "custom/seperator",
+    "pulseaudio",
+    "custom/seperator",
+    // "network",
+    "battery"
+  ],
+  "sway/workspaces": {
+    "on-click": "activate",
+    "disable-scroll": false,
+    "all-outputs": true,
+    "format": "{icon}",
+    "format-icons": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9"
+    }
+  },
+
+  "custom/seperator" : {
+    "format" : "<span>|</span>"
+  },
+
+  "custom/omarchy": {
+    "format": "",
+    "on-click": "omarchy-menu",
+    "on-click-right": "xdg-terminal-exec",
+    "tooltip-format": "Omarchy Menu\n\nSuper + Alt + Space"
+  },
+  "custom/update": {
+    "format": " ",
+    "exec": "omarchy-update-available",
+    "on-click": "omarchy-launch-floating-terminal-with-presentation omarchy-update",
+    "tooltip-format": "Omarchy update available",
+    "signal": 7,
+    "interval": 3600
+  },
+  "custom/weather": {
+    "format": "{}°",
+    "tooltip": true,
+    "interval": 60,
+    "exec": "wttrbar --nerd --location Delhi",
+    "return-type": "json"
+  },
+  "custom/cava": {
+    "format": "{}",
+    "exec": "~/.config/waybar/styles/smallbar/cava.sh"
+  },
+  "cpu": {
+    "interval": 5,
+    "format": "󰍛 {usage}%",
+    "on-click": "omarchy-launch-or-focus-tui btop"
+  },
+  "memory": {
+    "interval": 2,
+    "format": "  {percentage}%",
+    "on-click": "omarchy-launch-or-focus-tui btop"
+  },
+  "temperature": {
+    "interval": 2,
+    "critical-threshold": 85,
+    "format": " {temperatureC}°C",
+    "format-critical": " {temperatureC}°C"
+  },
+    "clock": {
+    "format": "{:%H:%M }",
+    "format-alt": "{:L%d %B %Y}",
+    "tooltip-format": "<span>{calendar}</span>",
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "on-click-right": "mode",
+      "format": {
+        "month": "<span color='#ffead3'><b>{}</b></span>",
+        "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+        "today": "<span color='#ff6699'><b>{}</b></span>"
+      }
+    },
+    "on-click-right": "~/.local/share/omarchy/bin/omarchy-launch-floating-terminal-with-presentation omarchy-tz-select"
+  },
+
+    "network": {
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", ""],
+    "format": "{icon} ",
+    "format-wifi": "{icon}  {essid}",
+    "format-ethernet": "󰀂",
+    "format-disconnected": "󰤮",
+    "tooltip-format-wifi": "{essid} ({frequency} GHz)",
+    "tooltip-format-ethernet": "⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
+    "tooltip-format-disconnected": "Disconnected",
+    "interval": 3,
+    "spacing": 1,
+    "on-click": "omarchy-launch-wifi"
+  },
+  "battery": {
+    "format": "{icon} {capacity}%",
+    "format-plugged": "",
+    "format-icons": {
+      "charging": ["󰢜 ", "󰂆 ", "󰂇 ", "󰂈 ", "󰢝 ", "󰂉 ", "󰢞 ", "󰂊 ", "󰂋 ", "󰂅 "],
+      "default": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+    },
+    "format-full": "󰂅 ",
+    "format-alt": "{icon} ",
+    "tooltip-format-discharging": "{power:>1.0f}W↓ {capacity}%",
+    "tooltip-format-charging": "{power:>1.0f}W↑ {capacity}%",
+    "interval": 5,
+    "states": {
+      "good": 95,
+      "warning": 30,
+      "critical": 15
+    },
+  },
+
+   "bluetooth": {
+    "format": " ON",
+    "format-disabled": "󰂲",
+    "format-connected": " {device_alias}",
+    "tooltip-format": "Devices connected: {num_connections}",
+        "on-click": "kitty --class=Bluetui -e bluetui"
+  },
+
+  "pulseaudio": {
+    "format": "{icon}  {volume}%",
+    "on-click": "xdg-terminal-exec --app-id=com.omarchy.Wiremix -e wiremix",
+    "on-click-right": "pamixer -t",
+    "tooltip-format": "Playing at {volume}%",
+    "scroll-step": 2,
+    "format-muted": "",
+    "format-icons": {
+      "headphone": "",
+      "hands-free": "",
+      "headset": "",
+      "default": [
+        "",
+        "",
+        ""
+      ]
+    }
+  },
+
+  "custom/cava": {
+  "format": "{}",
+  "exec": "~/.config/waybar/cava.sh"
+   },
+
+
+  "mpris": {
+    "format": " {artist} — {title}",
+    "format-paused": "<span color='#a6e3a1'> {artist} — {title}</span>",
+    "max-length": 35,
+    "player-icons": {
+      "default": "⏸",
+      "mpv": "🎵"
+    },
+    "status-icons": {
+      "paused": ""
+    }
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "󰛊",
+      "deactivated": "󰾫"    
+    }
+  },
+  "custom/screenrecording-indicator": {
+    "on-click": "omarchy-cmd-screenrecord",
+    "exec": "$OMARCHY_PATH/default/waybar/indicators/screen-recording.sh",
+    "signal": 8,
+    "return-type": "json"
+  },
+  "tray": {
+    "icon-size": 12,
+    "spacing": 4,
+    "show-passive-items": true
+  }
+}

@@ -1,0 +1,260 @@
+;; ── Polled System Variables ───────────────────────────────
+(defpoll datetime :interval "1s" "date +'%H:%M  •  %a, %d %b'")
+
+(defpoll host_info :interval "1h" :initial "siduck@archy" "scripts/fetch host")
+(defpoll os_info :interval "1h" :initial "Arch Linux" "scripts/fetch os")
+(defpoll kernel_info :interval "1h" :initial "Linux" "scripts/fetch kernel")
+(defpoll wm_info :interval "1h" :initial "Sway" "scripts/fetch wm")
+(defpoll shell_info :interval "1h" :initial "bash" "scripts/fetch shell")
+(defpoll pkgs_info :interval "10m" :initial "1000" "scripts/fetch pkgs")
+(defpoll uptime_info :interval "1m" :initial "1h" "scripts/fetch uptime")
+
+(defpoll cpu_temp :interval "2s" :initial "40" "scripts/system cpu_temp")
+(defpoll ram_used :interval "2s" :initial "4G" "scripts/system ram_used")
+(defpoll ram_total :interval "1h" :initial "16G" "scripts/system ram_total")
+(defpoll disk_perc :interval "5m" :initial 10 "scripts/system disk_perc")
+(defpoll disk_used :interval "10m" :initial "50G" "scripts/system disk_used")
+(defpoll disk_total :interval "1h" :initial "476G" "scripts/system disk_total")
+(defpoll bat_perc :interval "5s" :initial 100 "scripts/system bat_perc")
+(defpoll bat_status :interval "5s" :initial "Full" "scripts/system bat_status")
+
+(defpoll current_vol :interval "1s" :initial 50 "scripts/system vol")
+(defpoll current_bri :interval "1s" :initial 50 "scripts/system bri")
+
+(defpoll media_title :interval "1s" :initial "Nothing Playing" "scripts/media title")
+(defpoll media_artist :interval "1s" :initial "No Artist" "scripts/media artist")
+(defpoll media_status :interval "1s" :initial "Stopped" "scripts/media status")
+(defpoll media_icon :interval "1s" :initial "󰐊" "scripts/media icon")
+
+(deflisten layout_mode :initial "wide" "scripts/layout mode")
+(deflisten layout_compact :initial "normal" "scripts/layout compact")
+
+;; ── Header Widget ──────────────────────────────────────────
+(defwidget header_widget []
+  (box :class "dash-header" :space-evenly false :hexpand true
+    (box :class "dash-title-box" :space-evenly false :spacing 10 :halign "start"
+      (label :class "dash-icon" :text "󰌢")
+      (label :class "dash-clock" :text datetime)
+    )
+    (box :hexpand true)
+    (button :class "dash-close-btn" :onclick "eww close dashboard" "󰅙")
+  )
+)
+
+;; ── Fetch Widget ───────────────────────────────────────────
+(defwidget fetch_item [icon key val class]
+  (box :class "fetch-row" :space-evenly false :spacing 10 :hexpand true :vexpand true :valign "center"
+    (label :class "fetch-key-icon ${class}" :text icon)
+    (label :class "fetch-key" :text key)
+    (label :class "fetch-val" :text val :hexpand true :halign "end" :limit-width 18 :show-truncated true :tooltip val)
+  )
+)
+
+(defwidget fetch_widget []
+  (box :class "dash-card fetch-box" :orientation "v" :space-evenly false :spacing 8 :hexpand true :vexpand true
+    (box :class "fetch-top" :orientation "h" :space-evenly false :spacing 12 :hexpand true :valign "center"
+      (box :class "fetch-logo-box" :valign "center" :halign "center"
+        (label :class "fetch-logo" :text "󰣇")
+      )
+      (box :class "fetch-header-text" :orientation "v" :space-evenly false :valign "center" :spacing 2 :hexpand true
+        (label :class "fetch-host" :text host_info :halign "start" :limit-width 16 :show-truncated true :tooltip host_info)
+        (label :class "fetch-os-tag" :text "${os_info} • ${kernel_info}" :halign "start" :limit-width 24 :show-truncated true :tooltip "${os_info} • ${kernel_info}")
+      )
+    )
+    (box :class "fetch-divider")
+    (box :class "fetch-list" :orientation "v" :space-evenly true :spacing 4 :hexpand true :vexpand true
+      (fetch_item :icon "󱂬" :key "WM:" :val wm_info :class "wm-icon")
+      (fetch_item :icon "" :key "Shell:" :val shell_info :class "shell-icon")
+      (fetch_item :icon "" :key "Packages:" :val pkgs_info :class "pkgs-icon")
+      (fetch_item :icon "󱑂" :key "Uptime:" :val uptime_info :class "uptime-icon")
+    )
+  )
+)
+
+;; ── System Status Widget ───────────────────────────────────
+(defwidget stat_item [icon title value subtext class]
+  (box :class "stat-item ${class}" :orientation "h" :space-evenly false :spacing 8 :hexpand true :vexpand true :valign "center"
+    (circular-progress :value {value ?: 0} :thickness 5 :class "gauge ${class}-gauge"
+      (label :class "gauge-icon" :text icon)
+    )
+    (box :orientation "v" :space-evenly false :spacing 1 :valign "center" :hexpand true
+      (box :orientation "h" :space-evenly false :spacing 6
+        (label :class "stat-title" :text title)
+        (label :class "stat-value" :text "${round(value ?: 0, 0)}%")
+      )
+      (label :class "stat-subtext" :text subtext :halign "start" :limit-width 13 :show-truncated true :tooltip subtext)
+    )
+  )
+)
+
+(defwidget status_widget_grid []
+  (box :class "dash-card status-box" :orientation "v" :space-evenly true :spacing 8 :hexpand true :vexpand true
+    (box :class "status-row" :orientation "h" :space-evenly true :spacing 8 :hexpand true :vexpand true
+      (stat_item :icon ""
+                 :title "CPU"
+                 :value {EWW_CPU.avg}
+                 :subtext "${cpu_temp}°C"
+                 :class "cpu")
+      (stat_item :icon ""
+                 :title "RAM"
+                 :value {EWW_RAM.used_mem_perc}
+                 :subtext "${ram_used}"
+                 :class "ram")
+    )
+    (box :class "status-row" :orientation "h" :space-evenly true :spacing 8 :hexpand true :vexpand true
+      (stat_item :icon "󰋊"
+                 :title "SSD"
+                 :value disk_perc
+                 :subtext "${disk_used} / ${disk_total}"
+                 :class "disk")
+      (stat_item :icon "󰂄"
+                 :title "BAT"
+                 :value bat_perc
+                 :subtext bat_status
+                 :class "bat")
+    )
+  )
+)
+
+(defwidget status_widget_col []
+  (box :class "dash-card status-box" :orientation "v" :space-evenly true :spacing 4 :hexpand true :vexpand true
+    (stat_item :icon ""
+               :title "CPU"
+               :value {EWW_CPU.avg}
+               :subtext "${cpu_temp}°C"
+               :class "cpu")
+    (stat_item :icon ""
+               :title "RAM"
+               :value {EWW_RAM.used_mem_perc}
+               :subtext "${ram_used}"
+               :class "ram")
+    (stat_item :icon "󰋊"
+               :title "SSD"
+               :value disk_perc
+               :subtext "${disk_used} / ${disk_total}"
+               :class "disk")
+    (stat_item :icon "󰂄"
+               :title "BAT"
+               :value bat_perc
+               :subtext bat_status
+               :class "bat")
+  )
+)
+
+;; ── Media Widget ───────────────────────────────────────────
+(defwidget media_widget []
+  (box :class "dash-card media-box" :orientation "v" :space-evenly true :spacing 8 :hexpand true :vexpand true
+    (box :class "media-top" :orientation "h" :space-evenly false :spacing 10 :hexpand true :valign "center"
+      (box :class "media-art" :valign "center" :halign "center"
+        (label :class "media-art-icon" :text "󰝚")
+      )
+      (box :class "media-details" :orientation "v" :space-evenly false :spacing 2 :hexpand true :valign "center"
+        (label :class "media-track" :text media_title :halign "start" :limit-width 20 :show-truncated true :tooltip media_title)
+        (label :class "media-artist-label" :text media_artist :halign "start" :limit-width 20 :show-truncated true :tooltip media_artist)
+      )
+      (label :class "media-status-pill" :text media_status :valign "center" :halign "end")
+    )
+    (box :class "media-ctrls" :space-evenly true :spacing 8 :hexpand true :vexpand true :valign "center"
+      (button :class "ctrl-btn" :onclick "scripts/media prev" "󰒮")
+      (button :class "ctrl-btn play-btn" :onclick "scripts/media play_pause" media_icon)
+      (button :class "ctrl-btn" :onclick "scripts/media next" "󰒭")
+    )
+  )
+)
+
+;; ── Sliders Widget ─────────────────────────────────────────
+(defwidget sliders_widget []
+  (box :class "dash-card sliders-box" :orientation "v" :space-evenly true :spacing 10 :hexpand true :vexpand true
+    (box :class "slider-row vol-row" :space-evenly false :spacing 10 :hexpand true :vexpand true :valign "center"
+      (box :class "slider-icon-box" :valign "center" :halign "center"
+        (label :class "slider-icon vol-icon" :text "󰕾")
+      )
+      (scale :class "slider vol-slider"
+             :min 0
+             :max 100
+             :value {current_vol ?: 50}
+             :onchange "scripts/system set_vol {}"
+             :hexpand true)
+      (label :class "slider-val" :text "${round(current_vol ?: 50, 0)}%" :halign "end")
+    )
+    (box :class "slider-row bri-row" :space-evenly false :spacing 10 :hexpand true :vexpand true :valign "center"
+      (box :class "slider-icon-box" :valign "center" :halign "center"
+        (label :class "slider-icon bri-icon" :text "󰃠")
+      )
+      (scale :class "slider bri-slider"
+             :min 1
+             :max 100
+             :value {current_bri ?: 50}
+             :onchange "scripts/system set_bri {}"
+             :hexpand true)
+      (label :class "slider-val" :text "${round(current_bri ?: 50, 0)}%" :halign "end")
+    )
+  )
+)
+
+;; ── Adaptive Dashboard Layout ──────────────────────────────
+(defwidget dashboard_layout []
+  (box :class "dash-window ${layout_compact} ${layout_mode}" :orientation "v" :space-evenly false :hexpand true :vexpand true
+    (header_widget)
+    (scroll :class "dash-scroll" :hscroll false :vscroll true :hexpand true :vexpand true
+      (box :class "dash-content" :orientation "v" :space-evenly true :hexpand true :vexpand true
+        ;; 1. Horizontal 4-Column Layout (Wide / Banner Windows)
+        (box :visible {layout_mode == "horizontal"}
+             :orientation "h"
+             :space-evenly true
+             :spacing 10
+             :hexpand true
+             :vexpand true
+          (fetch_widget)
+          (status_widget_col)
+          (media_widget)
+          (sliders_widget)
+        )
+        ;; 2. 2-Column Grid Layout (Medium / Standard Wide Windows)
+        (box :visible {layout_mode == "wide"}
+             :orientation "h"
+             :space-evenly true
+             :spacing 10
+             :hexpand true
+             :vexpand true
+          (box :orientation "v" :space-evenly true :spacing 10 :hexpand true :vexpand true
+            (fetch_widget)
+            (media_widget)
+          )
+          (box :orientation "v" :space-evenly true :spacing 10 :hexpand true :vexpand true
+            (status_widget_grid)
+            (sliders_widget)
+          )
+        )
+        ;; 3. Single-Column Layout (Narrow / Portrait Windows)
+        (box :visible {layout_mode == "vertical"}
+             :orientation "v"
+             :space-evenly false
+             :spacing 10
+             :hexpand true
+             :vexpand true
+          (fetch_widget)
+          (status_widget_grid)
+          (media_widget)
+          (sliders_widget)
+        )
+      )
+    )
+  )
+)
+
+;; ── Window Definition ──────────────────────────────────────
+(defwindow dashboard
+  :monitor 0
+  :windowtype "normal"
+  :wm-ignore false
+  :resizable true
+  :geometry (geometry :x "0%"
+                      :y "0%"
+                      :width "100px"
+                      :height "100px"
+                      :anchor "center")
+  :stacking "fg"
+  :exclusive false
+  (dashboard_layout)
+)

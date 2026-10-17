@@ -1,0 +1,136 @@
+/* @import "../omarchy/current/theme/waybar.css"; */
+@import "theme.css";
+
+* {
+  border: none;
+  border-radius: 10px;
+
+  font-family: 'JetBrainsMono Nerd Font';
+  font-weight: bold;
+
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+}
+
+window#waybar {
+  background: transparent;
+}
+
+tooltip {
+  background: @background;
+  border: 0px solid @bg3;
+  font-size: 11px;      /* Smaller text */
+  padding: 4px 4px;     /* Less padding = smaller popup */
+  border-radius: 12px; 
+}
+
+tooltip label {
+  color: @foreground;
+  padding: 6px;
+}
+
+#workspaces {
+  background-color: @background;
+  padding: 5px 3px;
+  margin: 0 0 0 12px;
+  border-radius: 12px;
+  color: @foreground;
+}
+
+#workspaces button {
+  padding: 0px 2px;
+  margin: 0px 3px;
+  border-radius: 12px;
+  color: @foreground;
+  transition: all .3s ease-in-out
+}
+
+#workspaces button.focused {
+  background-color: @blue;
+  color: @background;
+  min-width: 25px;
+  transition: all .3s ease-in-out;
+  font-size: 13px;
+}
+
+#workspaces button.empty {
+  opacity: 0.5;
+}
+
+.modules-center,
+#tray-expander,
+#bluetooth,
+#battery,
+#custom-weather,
+#pulseaudio,
+#network,
+#clock,
+#custom-notification {
+  background-color: @background;
+  padding: 0 6px 0 6px;
+  margin: 0 0 0 8px;
+  border-radius: 12px;
+}
+
+.modules-center {
+  padding: 0 15 0 15;
+}
+
+#custom-weather {
+  color: #f2cdcd;
+}
+
+#clock {
+  color: #94e2d5;
+}
+
+#custom-omarchy {
+  color: #89b4fa;
+  border-radius: 16px;
+}
+
+#custom-notification {
+  color: @foreground;
+  margin: 0 6px 0 6px;
+  padding: 0 8 0 6;
+}
+
+#pulseaudio {
+  color: @yellow;
+  padding: 0 20 0 13;
+}
+
+
+
+#network {
+  color: @purple;
+  padding: 0 20 0 13;
+}
+
+#battery {
+  color: @green;
+  margin-right: 4;
+}
+
+#bluetooth {
+  color: @orange;
+}
+
+#tray-expander {
+  color: @red;
+}
+
+#tray {
+  margin-left: 10px;
+}
+
+#custom-screenrecording-indicator {
+  min-width: 12px;
+  padding: 10 15 10 13;
+  font-size: 13px;
+}
+
+#custom-screenrecording-indicator.active {
+  color: #a55555;
+}

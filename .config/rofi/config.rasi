@@ -1,0 +1,12 @@
+configuration {
+  show-icons:       false;
+  fixed-num-lines:  false;
+  disable-history:  false;
+
+  /* hover to highlight, single click to accept */
+  hover-select:     true;
+  me-select-entry:  "";
+  me-accept-entry:  "MousePrimary";
+}
+
+@theme "~/.config/rofi/theme.rasi"
