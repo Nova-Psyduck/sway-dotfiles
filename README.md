@@ -51,12 +51,25 @@
 
 ## 📸 Showcase
 
-| Responsive Eww Dashboard (Vertical) | 2-Column Split Mode (Wide) |
+### Clean Desktop & QuickShell Floating Bar
+![Clean Desktop](assets/screenshots/desktop_clean.png)
+
+<br/>
+
+| Tiling Workflow (`btop` + `yazi` + `foot`) | Rofi App Launcher |
 |:---:|:---:|
-| ![Vertical Mode](assets/screenshots/dash_vertical2.png) | ![Wide Mode](assets/screenshots/dash_wide_680.png) |
+| ![Tiling Workflow](assets/screenshots/tiling_workflow.png) | ![Rofi Launcher](assets/screenshots/launcher_rofi.png) |
+
+| Eww System & Media Dashboard | Centered Floating Terminal |
+|:---:|:---:|
+| ![Eww Dashboard](assets/screenshots/dashboard_eww.png) | ![Floating Window](assets/screenshots/floating_showcase.png) |
 
 <details>
-<summary><b>4-Column Horizontal Banner Layout</b> (click to expand)</summary>
+<summary><b>Responsive Eww Dashboard Layouts (Vertical, 2-Column Wide & 4-Column Banner)</b></summary>
+
+| Vertical Mode | 2-Column Split Mode |
+|:---:|:---:|
+| ![Vertical Mode](assets/screenshots/dash_vertical2.png) | ![Wide Mode](assets/screenshots/dash_wide_680.png) |
 
 ![Horizontal Mode](assets/screenshots/dash_horizontal_final.png)
 
