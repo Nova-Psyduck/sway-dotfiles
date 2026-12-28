@@ -1,0 +1,10 @@
+[Unit]
+Description=Watch Sway and QuickShell configs for changes and sync sway-dotfiles
+
+[Path]
+PathChanged=%h/sway-dotfiles/.config/sway/config
+PathChanged=%h/sway-dotfiles/.config/sway/lock.sh
+PathModified=%h/sway-dotfiles/.config/quickshell
+
+[Install]
+WantedBy=default.target

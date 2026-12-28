@@ -1,0 +1,9 @@
+[Unit]
+Description=Commit and push sway-dotfiles changes to GitHub
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Short debounce so rapid editor saves settle before committing
+ExecStartPre=/usr/bin/sleep 2
+ExecStart=%h/sway-dotfiles/scripts/sync-dotfiles.sh

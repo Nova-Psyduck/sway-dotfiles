@@ -59,6 +59,7 @@ tiling_drag enable
 
 # start a terminal
 bindsym $mod+Return exec foot
+bindsym $mod+Shift+g exec --no-startup-id ~/.local/bin/play-contra
 
 # kill focused window
 bindsym $mod+q kill
@@ -74,8 +75,10 @@ bindsym $mod+q kill
 # change focus
 bindsym $mod+j focus left
 bindsym $mod+k focus down
-bindsym $mod+l focus up
 bindsym $mod+semicolon focus right
+
+# lock screen
+bindsym $mod+l exec --no-startup-id quickshell -p ~/.config/quickshell/lock.qml
 
 # alternatively, you can use the cursor keys:
 bindsym $mod+Left focus left
@@ -217,9 +220,10 @@ bindsym $mod+r mode "resize"
 #     }
 # }
 
-bar {
-    swaybar_command waybar
-}
+# bar {
+#     swaybar_command waybar
+# }
+exec_always --no-startup-id sh -c 'pkill -x waybar; pkill -x quickshell; sleep 0.2; exec quickshell'
 
 # set $menu st --title launcher -e fsel --detach
 # bindsym $mod+d exec --no-startup-id $menu
@@ -333,22 +337,18 @@ bindsym XF86MonBrightnessDown exec --no-startup-id ~/.config/dunst/brightness.sh
 # Remove thick titlebars and set a clean 2-pixel border around windows
 # --- Window Aesthetics & Gaps ---
 
-# i3 gaps
-# Set border pixel when not using picom for determining selected window
-# Force remove borders from all windows globally
-for_window [class=".*"] border pixel 0
-for_window [instance=".*"] border pixel 0
-gaps inner 3
-gaps outer 2
+# Gaps & borderless windows (no border highlight)
+gaps inner 10
+gaps outer 3
 
-default_border pixel 2
-default_floating_border normal
+default_border none
+default_floating_border none
 hide_edge_borders none
 
-# Window Border Colors
-client.focused          #7aa2f7 #181c24 #F6F5F4 #7aa2f7 #7aa2f7
-client.focused_inactive #242936 #13161c #6e778d #242936 #242936
-client.unfocused        #242936 #13161c #6e778d #242936 #242936
+# Window Border Colors (no highlight)
+client.focused          #181c24 #181c24 #F6F5F4 #181c24 #181c24
+client.focused_inactive #13161c #13161c #6e778d #13161c #13161c
+client.unfocused        #13161c #13161c #6e778d #13161c #13161c
 client.urgent           #f7768e #181c24 #F6F5F4 #f7768e #f7768e
 
 # --- Screenshot Shortcuts ---
@@ -405,6 +405,7 @@ bindsym $mod+c exec --no-startup-id CM_LAUNCHER=fzf st -t "clip_menu" -e clipmen
 for_window [title="^clip_menu$"] floating enable, resize set 750 400, move position center, border pixel 0
 for_window [class="Eww"] floating enable, resize set 480 820, move position center, border pixel 0
 for_window [app_id="eww"] floating enable, resize set 480 820, move position center, border pixel 0
+for_window [app_id="bluetui-float"] floating enable, resize set 800 500, move position center, border pixel 0
 
 # # Hardware Brightness Controls
 # bindsym XF86MonBrightnessUp exec --no-startup-id ~/.config/i3/brightness_notify.sh +5%
@@ -421,11 +422,14 @@ bindsym $mod+b exec alacritty
 
 # sway-visuals
 
-# Corners & Shadows
-corner_radius 8
+# Corners & Shadows (macOS-like rounded design)
+corner_radius 14
+smart_corner_radius disable
 shadows enable
-shadow_blur_radius 0
-shadow_color #0000007F
+shadow_blur_radius 24
+shadow_offset 0 6
+shadow_color #00000070
+shadow_inactive_color #00000038
 
 # Blur settings
 blur enable
