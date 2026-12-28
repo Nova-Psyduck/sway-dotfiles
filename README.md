@@ -51,18 +51,24 @@
 
 ## 📸 Showcase
 
-### Clean Desktop & QuickShell Floating Bar
+### Clean Desktop & QuickShell Dynamic Island Bar
 ![Clean Desktop](assets/screenshots/desktop_clean.png)
 
-<br/>
+| QuickShell Bar — Page 1 (Media, Workspaces & Status) | QuickShell Bar — Page 2 (Bluetooth & Live Telemetry) |
+|:---:|:---:|
+| ![QuickShell Bar Page 1](assets/screenshots/quickshell_bar_page1.png) | ![QuickShell Bar Page 2](assets/screenshots/quickshell_bar_page2.png) |
 
 | Tiling Workflow (`btop` + `yazi` + `foot`) | Rofi App Launcher |
 |:---:|:---:|
 | ![Tiling Workflow](assets/screenshots/tiling_workflow.png) | ![Rofi Launcher](assets/screenshots/launcher_rofi.png) |
 
-| Eww System & Media Dashboard | Centered Floating Terminal |
+| Eww System & Media Dashboard | QuickShell Lockscreen (`WlSessionLock`) |
 |:---:|:---:|
-| ![Eww Dashboard](assets/screenshots/dashboard_eww.png) | ![Floating Window](assets/screenshots/floating_showcase.png) |
+| ![Eww Dashboard](assets/screenshots/dashboard_eww.png) | ![QuickShell Lockscreen](assets/screenshots/lockscreen_quickshell.png) |
+
+| Centered Floating Terminal |
+|:---:|
+| ![Floating Window](assets/screenshots/floating_showcase.png) |
 
 <details>
 <summary><b>Responsive Eww Dashboard Layouts (Vertical, 2-Column Wide & 4-Column Banner)</b></summary>

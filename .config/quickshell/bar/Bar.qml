@@ -337,6 +337,33 @@ PanelWindow {
         }
     }
 
+    IpcHandler {
+        target: "bar"
+        enabled: bar.modelData ? bar.modelData.name === "eDP-1" : true
+
+        function expand(page: int) {
+            collapseTimer.stop();
+            bar.activePage = page;
+            bar.expanded = true;
+            memProc.running = true;
+            btProc.running = true;
+            sysExtraProc.running = true;
+        }
+
+        function collapse() {
+            bar.expanded = false;
+            bar.activePage = 0;
+        }
+
+        function toggle() {
+            if (bar.expanded) {
+                collapse();
+            } else {
+                expand(0);
+            }
+        }
+    }
+
     Rectangle {
         id: pill
         width: bar.targetWidth
